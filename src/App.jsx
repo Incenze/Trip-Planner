@@ -1,13 +1,21 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
 import './App.css'
 
 function App() {
   const [tripName, setTripName] = useState('Summer Vacation 2024')
-  const [destinations, setDestinations] = useState([
+  const [destinations, setDestinations] = useState(() => {
+  const saved = localStorage.getItem('destinations')
+  return saved ? JSON.parse(saved) : [
     { id: 1, name: 'Paris, France', votes: 3, addedBy: 'You' },
     { id: 2, name: 'Tokyo, Japan', votes: 5, addedBy: 'You' },
-  ])
+  ]
+})
   const [newDestination, setNewDestination] = useState('')
+  
+  useEffect(() => {
+  localStorage.setItem('destinations', JSON.stringify(destinations))
+}, [destinations])
 
   const addDestination = (e) => {
     e.preventDefault()
